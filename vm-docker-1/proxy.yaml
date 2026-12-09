@@ -21,6 +21,14 @@ http:
 #        - traefik-real-ip@file
 #        - simple_ratelimit@file
       tls:
+    znetwork:
+      entryPoints:
+        - websecure
+      service: traefik-4
+      rule: "Host(`webtop.z-network.ru`)"
+      middlewares:
+        - default@file
+      tls:
     ordinary-http:
       entryPoints:
         - web
