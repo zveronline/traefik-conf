@@ -9,6 +9,14 @@ http:
       middlewares:
         - default@file
       tls:
+    tachyon:
+      entryPoints:
+        - websecure
+      service: tachyon
+      rule: "Host(`vps-ihor-tachyon.z-network.ru`)"
+      middlewares:
+        - default@file
+      tls:
     ha:
       entryPoints:
         - websecure
@@ -40,6 +48,11 @@ http:
       loadBalancer:
         servers:
         - url: http://10.23.0.1:9092
+        passHostHeader: true
+    tachyon:
+      loadBalancer:
+        servers:
+        - url: http://10.23.0.1:1680
         passHostHeader: true
     ha:
       loadBalancer:
