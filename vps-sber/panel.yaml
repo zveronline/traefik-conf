@@ -19,29 +19,11 @@ http:
         - default@file
       tls:
 
-    cudy2:
-      entryPoints:
-        - websecure
-      service: cudy2
-      rule: "Host(`cudy2.z-network.ru`)"
-      middlewares:
-        - default@file
-      tls:
-
     m3000:
       entryPoints:
         - websecure
       service: frps
       rule: "Host(`m3000.z-network.ru`)"
-      middlewares:
-        - default@file
-      tls:
-
-    beryl:
-      entryPoints:
-        - websecure
-      service: beryl
-      rule: "Host(`beryl.z-network.ru`)"
       middlewares:
         - default@file
       tls:
@@ -107,17 +89,6 @@ http:
       loadBalancer:
         servers:
         - url: http://10.22.0.1:9092
-        passHostHeader: true
-    beryl:
-      loadBalancer:
-        servers:
-        - url: http://10.7.4.1:80
-#        - url: http://10.242.191.88:80
-        passHostHeader: true
-    cudy2:
-      loadBalancer:
-        servers:
-        - url: http://10.0.23.5:80
         passHostHeader: true
     frps:
       loadBalancer:
